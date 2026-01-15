@@ -1,0 +1,17 @@
+- name: provision EC2 instance & install XXX
+  hosts: localhost
+  connection: local
+  gather_facts: no
+
+  vars:
+     ansible_python_interpreter: /home/mujab/launch/venv/bin/python
+
+  tasks:
+    - name: launch EC2 instance
+      amazon.aws.ec2_instance:
+        name: Ansible-created-instance
+        key_name: ansible-key
+        region: us-east-1
+        instance_type: t3.micro
+        image_id: ami-0ecb62995f68bb549 
+        count: 1
